@@ -1,0 +1,57 @@
+name: Deploy GraphVR to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Assemble static site
+        shell: bash
+        run: |
+          install -d _site/assets/media _site/assets/fonts
+          cp index.html style.css .nojekyll _site/
+          cp assets/fonts/OFL.txt _site/assets/fonts/
+          media_url=http://graphics.unibas.it/www/UE4-Graph3D
+          for image in 1.gif 2.gif 3.gif 4.gif 5.gif 6.gif 9.gif 10.gif 11.gif 16.gif 17.gif 27.png UE1.png; do
+            curl --fail --silent --show-error --retry 3 --max-time 120 \
+              "$media_url/$image" -o "_site/assets/media/$image"
+          done
+          for font in InterVariable.woff2 InterVariable-Italic.woff2; do
+            curl --fail --silent --show-error --retry 3 --max-time 120 \
+              "https://rsms.me/inter/font-files/$font" -o "_site/assets/fonts/$font"
+          done
+          (cd _site && sha256sum --check ../assets/SHA256SUMS)
+          # The original exceeds GitHub's per-file limit for Git commits.
+          curl --fail --silent --show-error --retry 3 --max-time 900 \
+            "$media_url/GraphVR.mp4" -o _site/assets/media/GraphVR.mp4
+          test "$(wc -c < _site/assets/media/GraphVR.mp4)" -eq 887281362
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
