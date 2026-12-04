@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GraphVR: A Virtual Reality Tool for the Exploration of Graphs with HTC Vive System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap bar"><nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#features">Features</a><a href="#video">Video</a><a href="#conclusions">Conclusions</a><a href="#bibtexreferences">BibTex references</a></nav></div></header><main class="wrap" id="main">
+    <section class="hero">
+      <h1>GraphVR: A Virtual Reality Tool for the Exploration of Graphs with HTC Vive System</h1>
+      <p class="subtitle">Graph exploring using Virtual Reality and UE4</p></section>
+    <figure class="cover"><a href="assets/media/UE1.png" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/UE1.png" alt="Les Miserables standard Gephi Graph" width="2560" height="1372" loading="eager" decoding="async"></a><figcaption>Les Miserables standard Gephi Graph</figcaption></figure><section id="abstract" class="section"><div class="section-heading">
+<span id="toc1" class="anchor-alias" aria-hidden="true"></span><h2>Abstract</h2>
+</div>
+<div class="section-body prose">
+<p>
+
+<em class="underscore">This work examines the use of the VR in order to visualize and interact with a 3D Graph. 
+The design has been developed to be the most natural and intuitive as possibile through
+analysis, study and use of several layout's algorithms which allows to position
+the graph's nodes in order to reduce entropy level. The idea to use a schematic visualization
+through the Graph is due to the fact that it is able to describe synthetically the data and the
+relative links between them and represent them in visual format.
+The application has been entirely developed using UE-4.15.2 and the visualisation 
+has been performed using the HMD called HTC Vive.</em>   
+
+</p>
+</div></section><section id="features" class="section"><div class="section-heading">
+<span id="toc2" class="anchor-alias" aria-hidden="true"></span><h2>Features</h2>
+</div>
+<div class="section-body prose">
+<figure class="demo"><a href="assets/media/17.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/17.gif" alt="Controllers and CableComponents" width="397" height="428" loading="lazy" decoding="async"></a><figcaption>Controllers and CableComponents</figcaption></figure>
+The Interaction with the components in the scene is possible through the HTC vive's controllers. In order to 
+query the scene we use a technique called Ray Casting. One ray start from each controller along the direction
+of their respective <em class="underscore">forward vector</em> up to <em class="underscore">end location</em> previously set. The Ray is constantly shown through a
+<em class="underscore">CableComponent</em>. A viewfinder is used to aim and to interact with the objects in the scene. 
+Moving the Controllers in the scene results also in the motion of the ray attached to it. The scene is constantly queried and
+when the ray comes hits an <em class="underscore">Actor</em>, the system checks if it is an element with whom is possible to
+interact, in order to activate eventual further features.
+<br><br><br>
+<figure class="demo"><a href="assets/media/27.png" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/27.png" alt="Controller description" width="1261" height="1400" loading="lazy" decoding="async"></a><figcaption>Controller description</figcaption></figure>
+<em class="underscore">1. Menu button (Shoulder)</em>
+<br><br>
+<em class="underscore">2. Trackpad</em>
+<br><br>
+<em class="underscore">3. System Button (Unused)</em>
+<br><br>
+<em class="underscore">4. Trigger (Trigger and Trigger Axis)</em>
+<br><br>
+<em class="underscore">5. Grip Button</em>
+<br><br>
+<em class="underscore">6. Trackpad Press (Thumbstick)</em>
+
+
+<section id="lefthtcvive'scontroller" class="feature"><div class="feature-body">
+<div class="demo-grid">
+<figure class="demo"><a href="assets/media/6.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/6.gif" alt="Zoom +/-" width="414" height="450" loading="lazy" decoding="async"></a><figcaption>Zoom +/-</figcaption></figure> <figure class="demo"><a href="assets/media/9.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/9.gif" alt="Graph movement" width="401" height="430" loading="lazy" decoding="async"></a><figcaption>Graph movement</figcaption></figure>
+</div>
+When one of the controllers's <em class="underscore">Grip Button</em> is pressed, each <em class="underscore">RootComponent</em> of each node is attached to one <em class="underscore">Actor</em>.
+Whenever the controller is moved, the distance between its initial and final position is computed as a vector just before the rendering of each frame.
+This vector is applied to the <em class="underscore">Actor</em>'s location, which will start to follow the controller's movements and it will move all actors attached to it.
+When one <em class="underscore">Grip Button</em> of both controllers is pressed, then the graph is scaled up or down showing a zoom effect, increasing or
+decreasing the distance between two controllers. 
+
+<figure class="demo"><a href="assets/media/16.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/16.gif" alt="Trackpad usage" width="397" height="428" loading="lazy" decoding="async"></a><figcaption>Trackpad usage</figcaption></figure>
+Point number two, shown in the <em class="underscore">Controller's description</em> image points to the trackpad.
+<em class="underscore">Character</em>'s movements are associated to the trackpad along four directions in which is possible to move (Up, Down, Right and Left). 
+Although it is possible to move into the scene by simply walking, it is unthinkable to do it for long distances because of the size difference 
+between virtual environment and real environment. Through this feature it is possible to move without taking any step. 
+Another interesting feature is the one that allows to visualize a node's details using the <em class="underscore">Trigger</em> button.
+Data are shown through a pop-up placed on the right controller and will be closed at the release of the button;
+on button's release, the node is placed back in its original position.   
+
+<figure class="demo"><a href="assets/media/1.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/1.gif" alt="Menu Button" width="414" height="450" loading="lazy" decoding="async"></a><figcaption>Menu Button</figcaption></figure>
+For a better user experience, it has been implemented a menu that groups a set of features. 
+Pressing the <em class="underscore">Menu Button</em>, placed above trackpad, it is possible to retrieve this menu. It is compoesed by 6 labels,
+placed all around the controller, each one for every implemented feature. It is possible to select any of these labels by pointing
+the right controller on one of them.
+
+<ul>
+<li class="minus">Select Layout
+</li>
+<li class="minus">Reset graph
+</li>
+<li class="minus">Unselected nodes
+</li>
+<li class="minus">Node Clustering
+</li>
+<li class="minus">Node Declustering
+</li>
+<li class="minus">Fly Up/Down</li>
+</ul>
+
+
+</div>
+<span id="features/lefthtcvive'scontroller" class="anchor-alias" aria-hidden="true"></span><h3>Left HTC vive's controller</h3>
+<span id="toc2.1" class="anchor-alias" aria-hidden="true"></span></section><section id="righthtcvive'scontroller" class="feature"><div class="feature-body">
+<div class="demo-grid">
+<figure class="demo"><a href="assets/media/5.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/5.gif" alt="Graph rotation" width="414" height="450" loading="lazy" decoding="async"></a><figcaption>Graph rotation</figcaption></figure> <figure class="demo"><a href="assets/media/2.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/2.gif" alt="Selecting a Node" width="414" height="450" loading="lazy" decoding="async"></a><figcaption>Selecting a Node</figcaption></figure>
+</div>
+Each Controller's <em class="underscore">Grip Button</em> allows to move the whole graph . It's possible to rotate the graph along two axes. 
+<em class="underscore">Trakpad Up</em> and <em class="underscore">Down</em> buttons allows to rotate the graph along <em class="underscore">x</em> axis,  the <em class="underscore">Trackpad Left</em> e <em class="underscore">Right</em> apply a rotation to the graph along <em class="underscore">y</em> axis of our reference system.
+When the ray hits a node along its direction, its color changes from red to green and its length is modified in order to avoid crossing of the selected node.
+Using <em class="underscore">Trigger</em> button, the node's name is visualized through a label positioned on the controller. This feature also allows to move the node by placing
+it in a position of choiche. When the button is released, the node will remain in its new position and the label is resetted.
+
+<div class="demo-grid">
+<figure class="demo"><a href="assets/media/10.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/10.gif" alt="Multiple selection" width="397" height="428" loading="lazy" decoding="async"></a><figcaption>Multiple selection</figcaption></figure> <figure class="demo"><a href="assets/media/11.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/11.gif" alt="Clustering and Declustering" width="397" height="428" loading="lazy" decoding="async"></a><figcaption>Clustering and Declustering</figcaption></figure>
+</div>
+This button on the left controller allows to select or deselect the nodes in order to move more than one at a time. When a node is selected, it changes its color 
+becoming black, returning back to its original color when instead it is deselected.
+By selecting multiple nodes it is possible to create a cluster, which is represented by one big node. The cluster's nodes and their attributes are stored in a data structure.
+In this way, when the declustering is performed, the cluster is removed and the nodes are repositioned in their original positions. The application allows to make more clusters
+and subsequently allows to select which one to remove or to remove them all together.
+
+<figure class="demo"><a href="assets/media/10.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/10.gif" alt="Fly Up/Down" width="397" height="428" loading="lazy" decoding="async"></a><figcaption>Fly Up/Down</figcaption></figure>
+It has been implemented a feature which allows to the avatar to ignore gravity and to simulate flight. 
+This allows to the user to examine the graph from above or from any point of view he prefers. 
+When the gravity is disabled, the user can move in the scene just by looking toward the desired direction and by pressing the directional buttons.
+
+
+</div>
+<span id="features/righthtcvive'scontroller" class="anchor-alias" aria-hidden="true"></span><h3>Right HTC vive's controller</h3>
+<span id="toc2.2" class="anchor-alias" aria-hidden="true"></span></section><section id="layouts" class="feature"><div class="feature-body">
+<div class="demo-grid">
+<figure class="demo"><a href="assets/media/3.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/3.gif" alt="2D Base Layout" width="414" height="450" loading="lazy" decoding="async"></a><figcaption>2D Base Layout</figcaption></figure> <figure class="demo"><a href="assets/media/4.gif" class="figure-open" target="_blank" rel="noopener"><img src="assets/media/4.gif" alt="3D Force Directed" width="414" height="450" loading="lazy" decoding="async"></a><figcaption>3D Force Directed</figcaption></figure>
+</div>
+Two type of layouts have been implemented, which can be selected by the user. The first layout is called Base Layout and is similar to the Gephi's 2D layout.
+The second layout is called Force-Directed and it is implemented in 3D.
+
+
+</div>
+<span id="features/layouts" class="anchor-alias" aria-hidden="true"></span><h3>Layouts</h3>
+<span id="toc2.3" class="anchor-alias" aria-hidden="true"></span></section>
+</div></section><section id="video" class="section"><div class="section-heading">
+<span id="toc3" class="anchor-alias" aria-hidden="true"></span><h2>Video</h2>
+</div>
+<div class="section-body prose">
+<video src="assets/media/GraphVR.mp4" preload="none" controls="" aria-label="GraphVR"></video>
+</div></section><section id="conclusions" class="section"><div class="section-heading">
+<span id="toc4" class="anchor-alias" aria-hidden="true"></span><h2>Conclusions</h2>
+</div>
+<div class="section-body prose">
+<p>
+
+GraphVR only supports graphs of small-medium dimension, typically with a maximum value of around 300 nodes. This limit is due to the management of the number of <em class="underscore">Actors</em> , in fact there is one for each node. 
+It is also necessary to consider all actors that represent the arcs, the lights, the avatar, the billboard and everything that is part of the scene. Being the compute complexity very high, it has become necessary to find 
+a compromise between rendering quality and system fluidity by reducing the <em class="underscore">Level of Details</em> of the actors. The idea in the future is to continue to develop this application using: different type of layout algorithms, 
+simplifying and improving interaction with the user, improve the level of details and the number of visualizable nodes .
+
+</p>
+</div></section><section id="bibtexreferences" class="section"><div class="section-heading">
+<span id="toc5" class="anchor-alias" aria-hidden="true"></span><h2>BibTex references</h2>
+</div>
+<div class="section-body prose">
+<div class="citation"><pre><code>@article{8564202,
+	author		=	"Nicola Capece and Ugo Erra and Jari Grippa",
+	booktitle	=	"2018 22nd International Conference Information Visualisation (IV)", 
+	title		=	"GraphVR: A Virtual Reality Tool for the Exploration of Graphs with HTC Vive System", 
+	year		=	"2018", 
+	pages		=	"448-453",
+	keywords	=	"data visualisation;entropy;graph theory;helmet mounted displays;virtual reality;schematic visualization;graphical data;visual format;Unreal Engine version 4;entropy levels;layout algorithms;three-dimensional graphs;HTC Vive system;virtual reality tool;GraphVR;head-mounted display HTC Vive;Three-dimensional displays;Data visualization;Visualization;Layout;Engines;Virtual environments;Tools;Virtual Reality;Graph Exploration;Human Computer Interaction", 
+	doi			=	"10.1109/iV.2018.00084", 
+	ISSN		=	"2375-0138", 
+	month		=	"July",
+}</code></pre></div></div></section></main>
+  </body>
+</html>
