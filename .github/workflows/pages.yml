@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -34,10 +34,26 @@ jobs:
               "https://rsms.me/inter/font-files/$font" -o "_site/assets/fonts/$font"
           done
           (cd _site && sha256sum --check ../assets/SHA256SUMS)
-          # The original exceeds GitHub's per-file limit for Git commits.
-          curl --fail --silent --show-error --retry 3 --max-time 900 \
-            "$media_url/GraphVR.mp4" -o _site/assets/media/GraphVR.mp4
-          test "$(wc -c < _site/assets/media/GraphVR.mp4)" -eq 887281362
+          # Fetch the original in parallel ranges and verify the assembled bytes.
+          video_size=887281362
+          chunk_size=48000000
+          video_url="$media_url/GraphVR.mp4"
+          work="$(mktemp -d)"
+          export video_url video_size chunk_size work
+          seq 0 "$chunk_size" "$((video_size - 1))" | xargs -P 12 -I '{}' bash -euc '
+            start=$1
+            end=$((start + chunk_size - 1))
+            if ((end >= video_size)); then end=$((video_size - 1)); fi
+            curl --fail --silent --show-error --retry 2 --max-time 240 \
+              --range "$start-$end" "$video_url" -o "$work/$start"
+            test "$(wc -c < "$work/$start")" -eq "$((end - start + 1))"
+          ' _ '{}'
+          while read -r start; do
+            cat "$work/$start"
+          done < <(seq 0 "$chunk_size" "$((video_size - 1))") > _site/assets/media/GraphVR.mp4
+          sha256sum --check <<'CHECKSUM'
+          0b51210a8ab0260805211df190f233c7e9a8f0cf2e3abc01cf8f198630a9f161  _site/assets/media/GraphVR.mp4
+          CHECKSUM
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
